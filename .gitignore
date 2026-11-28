@@ -1,0 +1,40 @@
+# CLion / JetBrains
+.idea/
+CMakeLists.txt.user*
+
+# CMake build trees
+cmake-build-*/
+/build/
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+CMakeUserPresets.json
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# C++ artifacts
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.idb
+*.manifest
+*.o
+*.a
+*.so
+*.out
+*.dylib
+
+*.log
