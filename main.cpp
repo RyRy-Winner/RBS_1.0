@@ -720,7 +720,7 @@ void DrawEngine() {
 }
 
 int main() {
-    unsigned int flags = FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_HIGHDPI;
+    unsigned int flags = FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_HIGHDPI | FLAG_VSYNC_HINT | FLAG_MSAA_4X_HINT;
     if (config.vsync) flags |= FLAG_VSYNC_HINT;
 #if SCREN_CUSTOM_CHROME
     flags |= FLAG_WINDOW_UNDECORATED;
