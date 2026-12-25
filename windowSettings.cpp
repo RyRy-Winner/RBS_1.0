@@ -1,7 +1,7 @@
 #include "windowSettings.h"
 
 WindowSettings config = {
-    "ScrEn",
+    "RBS v1.0",
     "logo.png",
 
     1280,
