@@ -13,6 +13,8 @@ const int gridCols = 24;
 
 const float gridSquareSize = GetWorldHeight()/gridRows;
 
+uint8_t glowGrid[gridRows][gridCols] = {};
+
 Color colorGrid[gridRows][gridCols] = {};
 uint8_t pieceGrid[gridRows][gridCols] = {}; //Width, Height
 // 0 = No piece
@@ -110,6 +112,15 @@ void drawGrid()
 {
     int lineThickness = gridLineThickness;
 
+    //Glow grid squares
+    for (int i = 0; i < gridRows; ++i)
+    {
+        for (int j = 0; j < gridCols; ++j)
+        {
+            DrawRectangle(gridSquareSize * i, gridSquareSize * j, gridSquareSize, gridSquareSize, DARKGRAY);
+        }
+    }
+
     // Horizontal lines
     for (int i = 0; i <= gridRows; ++i)
     {
@@ -182,6 +193,13 @@ void drawPieces()
                 DrawPoly({gridSquareSize * j + gridSquareSize / 2, gridSquareSize * i + gridSquareSize / 2 + gridSquareSize * .1f}, 3, gridSquareSize * .3f, 30, {18, 18, 22, 255});
                 continue;
             }
+            if (pieceGrid[i][j] == 4)
+            {
+                DrawRectangle(gridSquareSize * j + gridSquareSize * .25f, gridSquareSize * i + gridSquareSize * .1375f, gridSquareSize * .52f, gridSquareSize * .75f, colorGrid[i][j]);
+                DrawRectangle(gridSquareSize * j + gridSquareSize * .3f, gridSquareSize * i + gridSquareSize * .19f, gridSquareSize * .4f, gridSquareSize * .64f, {18, 18, 22, 255});
+                DrawRectangle(gridSquareSize * j + gridSquareSize * .25f, gridSquareSize * i + gridSquareSize / 2 - gridSquareSize * .05, gridSquareSize * .52f, gridSquareSize * .09f, colorGrid[i][j]);
+                continue;
+            }
         }
     }
 }
@@ -211,6 +229,13 @@ void UserInit()
 
     colorGrid[7][2] = DARKBLUE;
     pieceGrid[7][2] = 3;
+
+
+    colorGrid[8][22] = DARKBLUE;
+    pieceGrid[8][22] = 4;
+
+    colorGrid[7][19] = DARKBLUE;
+    pieceGrid[7][19] = 4;
 }
 
 // Canvas is height-locked: GetWorldHeight() is always config.virtualHeight (1080).
