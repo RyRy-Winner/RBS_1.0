@@ -5,6 +5,7 @@
 #include "draw.h"
 #include <cstdint>
 #include <algorithm>
+#include <iostream>
 
 //Define variables here
 const int gridRows = 12;
@@ -18,6 +19,10 @@ uint8_t pieceGrid[gridRows][gridCols] = {}; //Width, Height
 // 1 = Scout
 // 2 = Tank
 // 3 = Artillery
+// 4 = Cargo
+// 5 = Spread shot
+// 6 = Road Builder
+// 7 = Turret
 
 int gridLineThickness = 2;
 Rectangle board = {-gridLineThickness/2.f,-gridLineThickness/2.f,gridCols * gridSquareSize + gridLineThickness,1080.f + gridLineThickness};
@@ -155,14 +160,26 @@ void drawPieces()
         {
             Vector2 position = {gridSquareSize * i, gridSquareSize * j};
 
-            if (pieceGrid[i][j] = 0)
+            if (pieceGrid[i][j] == 0)
             {
                 continue;
             }
-            if (pieceGrid[i][j] = 1)
+            if (pieceGrid[i][j] == 1)
             {
                 DrawCircle(gridSquareSize * j + gridSquareSize / 2, gridSquareSize * i + gridSquareSize / 2, gridSquareSize * .3f, colorGrid[i][j]);
                 DrawCircle(gridSquareSize * j + gridSquareSize / 2, gridSquareSize * i + gridSquareSize / 2, gridSquareSize * .25f, {18, 18, 22, 255});
+                continue;
+            }
+            if (pieceGrid[i][j] == 2)
+            {
+                DrawRectangle(gridSquareSize * j + gridSquareSize * .1875f, gridSquareSize * i + gridSquareSize * .1875f, gridSquareSize * .65f, gridSquareSize * .65f, colorGrid[i][j]);
+                DrawRectangle(gridSquareSize * j + gridSquareSize * .235f, gridSquareSize * i + gridSquareSize * .235f, gridSquareSize * .54f, gridSquareSize * .54f, {18, 18, 22, 255});
+                continue;
+            }
+            if (pieceGrid[i][j] == 3)
+            {
+                DrawPoly({gridSquareSize * j + gridSquareSize / 2 ,gridSquareSize * i + gridSquareSize / 2 + gridSquareSize * .1f}, 3, gridSquareSize * .4f, 30, colorGrid[i][j]);
+                DrawPoly({gridSquareSize * j + gridSquareSize / 2, gridSquareSize * i + gridSquareSize / 2 + gridSquareSize * .1f}, 3, gridSquareSize * .3f, 30, {18, 18, 22, 255});
                 continue;
             }
         }
@@ -180,6 +197,20 @@ void UserInit()
 
     colorGrid[10][2] = DARKBLUE;
     pieceGrid[10][2] = 1;
+
+
+    colorGrid[2][4] = DARKBLUE;
+    pieceGrid[2][4] = 2;
+
+    colorGrid[11][23] = DARKBLUE;
+    pieceGrid[11][23] = 2;
+
+
+    colorGrid[3][11] = DARKBLUE;
+    pieceGrid[3][11] = 3;
+
+    colorGrid[7][2] = DARKBLUE;
+    pieceGrid[7][2] = 3;
 }
 
 // Canvas is height-locked: GetWorldHeight() is always config.virtualHeight (1080).
